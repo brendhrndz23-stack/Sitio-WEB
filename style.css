@@ -1,3 +1,4 @@
+
 /* === Tu estilo original intacto === */
 body {
     font-family: 'Roboto Mono', monospace;
@@ -31,11 +32,14 @@ header {
     text-align: center;
     overflow: hidden;
     width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 header h1 {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    margin: 0.5rem;
     text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff;
     animation: glitch 2s infinite;
 }
@@ -54,10 +58,11 @@ nav ul {
     list-style: none;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 nav ul li {
-    margin: 0 1.5rem;
+    margin: 0.5rem 1rem;
 }
 
 nav a {
@@ -77,21 +82,8 @@ nav a:hover {
     text-shadow: 0 0 5px #0f0, 0 0 10px #0f0;
 }
 
-.hero-content h2 {
-    font-size: 2rem;
-}
-
-.hero-content p {
-    font-size: 1.5rem;
-}
-
-.hero-content a {
-    font-size: 1.5rem;
-}
-
-/* --- Bloques y layout --- */
 .main-content-wrapper {
-    flex: 1; /* Permite que el contenido principal crezca y empuje el footer hacia abajo */
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -111,8 +103,8 @@ nav a:hover {
 }
 
 .content-block h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    margin-bottom: 1rem;
     color: #0ff;
     text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
     text-align: center;
@@ -123,27 +115,31 @@ nav a:hover {
     justify-content: space-between;
     align-items: center;
     padding: 20px;
+    flex-wrap: wrap;
 }
 
 .text-area {
     flex: 1;
     padding-right: 20px;
     text-align: left;
+    min-width: 250px;
 }
 
 .text-area p {
-    font-size: 1.2em;
-    line-height: 1.6;
+    font-size: 1em;
+    line-height: 1.5;
     margin-bottom: 15px;
 }
 
 .image-area {
     flex: 1;
-    text-align: right;
+    text-align: center;
+    min-width: 250px;
+    margin-top: 20px;
 }
 
 .image-area img {
-    max-width: 90%;
+    max-width: 100%;
     height: auto;
     border-radius: 10px;
     box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
@@ -159,14 +155,14 @@ table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
+    word-wrap: break-word;
 }
 
-th,
-td {
-    border: 2.5px solid #B0C4DE;
-    padding: 1rem;
-    text-align: left;
+th, td {
+    border: 2px solid #B0C4DE;
+    padding: 0.8rem;
     font-size: 0.8rem;
+    text-align: left;
 }
 
 th {
@@ -174,36 +170,22 @@ th {
     color: #fff;
 }
 
-/* --- Formulario (base original) --- */
-.form-group {
-    margin-bottom: 20px;
+/* Formulario */
+#contactForm {
+    margin: 40px auto;
     text-align: left;
+    background-color: #111;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.25);
+    max-width: 600px;
+    width: 90%;
+    border: 2px solid #00ffff;
 }
 
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #f0f0f0;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #0f0;
-    border-radius: 5px;
-    background-color: #333;
-    color: #f0f0f0;
-    font-family: 'Roboto Mono', monospace;
-    font-size: 1em;
-}
-
-button {
-    padding: 1rem 2rem;
-    margin-top: 2rem;
+#contactForm button {
+    padding: 0.8rem 1.2rem;
+    margin-top: 1.5rem;
     background-color: #00bcd4;
     color: #121212;
     border: none;
@@ -213,28 +195,30 @@ button {
     transition: all 0.3s ease;
 }
 
-button:hover {
+#contactForm button:hover {
     background-color: #00acc1;
     box-shadow: 0 0 10px #00bcd4;
 }
 
+/* Botones de navegación */
 .nav-buttons {
     display: flex;
     justify-content: space-between;
-    margin-top: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
 }
 
 .back-button,
 .next-button {
-    padding: 10px 25px;
-    font-size: 1em;
+    padding: 10px 20px;
+    font-size: 0.9rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 5px;
     cursor: pointer;
-    box-shadow: 0 0 10px #00ffff;
-    transition: transform 0.3s, background-color 0.3s;
-    text-decoration: none;
     font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin: 5px;
 }
 
 .back-button {
@@ -245,7 +229,6 @@ button:hover {
 .back-button:hover {
     background-color: #00ffff;
     color: #000;
-    transform: scale(1.1);
 }
 
 .next-button {
@@ -256,10 +239,9 @@ button:hover {
 .next-button:hover {
     background-color: #ff00ff;
     color: #fff;
-    transform: scale(1.1);
 }
 
-/* --- Video --- */
+/* Video */
 .video-container {
     position: relative;
     padding-bottom: 56.25%;
@@ -276,159 +258,65 @@ button:hover {
     height: 100%;
 }
 
-.content h2 {
-    color: #000000;
-}
-
-.content p {
-    color: #000000;
-}
-
-/* === NUEVOS ESTILOS para el FORMULARIO AVANZADO === */
-#contactForm {
-    margin: 40px auto;
-    /* Centrado en pantalla */
-    text-align: left;
-    background-color: #111;
-    padding: 25px 30px;
-    border-radius: 12px;
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.25);
-    max-width: 600px;
-    /* 馃敼 M谩s corto: ajusta ancho del formulario */
-    width: 90%;
-    border: 2px solid #00ffff;
-    /* 馃敼 Borde ne贸n visible pero m谩s controlado */
-}
-
-#contactForm button {
-    padding: 0.8rem 1.2rem;
-    margin-top: 2rem;
-    background-color: #00bcd4;
-    /* Azul ne贸n */
-    color: #121212;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-#savedTable {
-    width: 80%;
-    border-collapse: collapse;
-    margin: 40px auto;
-    /* Centrado en pantalla */
-    background-color: #1a1a1a;
-    max-width: 600px;
-    /*  Hace el formulario más corto (ancho máximo) */
-    width: 90%;
-    /* Asegura que se adapte a pantallas pequeñas */
-}
-
-#savedTable th,
-#savedTable td {
-    border: 1px solid #444;
-    padding: 10px;
-    color: #f0f0f0;
-    text-align: left;
-}
-
-#savedTable th {
-    background-color: #00bcd4;
-    color: #000;
-}
-
-/* Estilos para el contenedor de los botones de navegación */
-.nav-buttons {
-    display: flex;
-    justify-content: space-between;
-    /* Distribuye los elementos con espacio entre ellos */
-    align-items: center;
-    /* Alinea los botones verticalmente (opcional) */
-    width: 100%;
-    /* Asegura que el contenedor ocupe todo el ancho disponible */
-    padding: 10px;
-    /* Añade un poco de espacio alrededor de los botones (opcional) */
-    max-width: 900px;
-    /* Para alinear con el contenido principal */
-    margin: 0 auto;
-    /* Centra el contenedor horizontalmente */
-}
-
-/* Estilo del bot贸n Regresar */
-.back-button {
-    background-color: #ff00ff;
-    color: #fff;
-    padding: 10px 20px;
-    /* Añade espacio alrededor del texto del botón */
-    border-radius: 5px;
-    /* Añade bordes redondeados */
-    text-decoration: none;
-    /* Elimina el subrayado */
-}
-
-.back-button:hover {
-    background-color: #00ffff;
-    color: #000;
-    transform: scale(1.1);
-}
-
-/* Estilo del botón Siguiente */
-.next-button {
-    background-color: #00ffff;
-    color: #000;
-    padding: 10px 20px;
-    /* Añade espacio alrededor del texto del botón */
-    border-radius: 5px;
-    /* Añade bordes redondeados */
-    text-decoration: none;
-    /* Elimina el subrayado */
-}
-
-.next-button:hover {
-    background-color: #ff00ff;
-    color: #fff;
-    transform: scale(1.1);
-}
-
-/* Ajuste visual para exportación a PDF */
-#contactForm {
-    transform-origin: top center;
-    /* Asegura que el escalado sea desde arriba */
-}
-
-.pdf-scale {
-    transform: scale(0.8);
-    /*  Reduce un poco el tamaño del formulario al exportar */
-}
-
-/* ==== Navegación activa ==== */
-nav ul li a {
-    text-decoration: none;
-    color: white;
-    padding: 10px 15px;
-    transition: 0.3s;
-}
-
-nav ul li a:hover {
-    background-color: #444;
-    border-radius: 5px;
-}
-
-/* Enlace activo (página actual) */
-nav ul li a.active {
-    background-color: #00aaff;
-    /* color resaltado */
-    color: #fff;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-/* Pie de página con estilo de terminal */
+/* Footer */
 footer {
     text-align: center;
     padding: 1.5rem 0;
     background-color: #000;
     color: #0f0;
     border-top: 2px solid #0f0;
+}
+
+/* === Responsive Celular === */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+    header h1 {
+        font-size: 1.8rem;
+        margin: 5px 0;
+    }
+
+    .layout-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .text-area, .image-area {
+        width: 100%;
+        padding: 0;
+    }
+
+    .image-area {
+        margin-top: 15px;
+    }
+
+    .content-block h2 {
+        font-size: 1.8rem;
+    }
+
+    .text-area p {
+        font-size: 0.95rem;
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+    }
+
+    #contactForm {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .nav-buttons {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+
+    .back-button, .next-button {
+        width: 45%;
+        font-size: 0.9rem;
+    }
 }
